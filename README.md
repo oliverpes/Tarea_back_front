@@ -1,0 +1,48 @@
+# API .NET + Frontend Node/EJS
+
+Estructura:
+```
+Tarea-a-back-y-front/
+├ back-dotnet/     # API REST (.NET 8 + EF Core + MySQL)
+└ front-node/      # Frontend (Express + EJS)
+```
+
+## Requisitos
+- .NET 8 SDK
+- Node.js 
+- MySQL Server + Workbench
+
+## Base de datos 
+CREATE DATABASE universidad;
+USE universidad;
+CREATE TABLE tipos_sangre (
+  id_tipo_sangre INT AUTO_INCREMENT PRIMARY KEY,
+  sangre VARCHAR(10) NOT NULL
+);
+
+CREATE TABLE estudiantes (
+  id_estudiante INT AUTO_INCREMENT PRIMARY KEY,
+  carne VARCHAR(10) NOT NULL,
+  nombres VARCHAR(100) NOT NULL,
+  apellidos VARCHAR(100) NOT NULL,
+  direccion VARCHAR(150),
+  telefono VARCHAR(20),
+  correo_electronico VARCHAR(100),
+  id_tipo_sangre INT,
+  fecha_nacimiento DATE,
+  FOREIGN KEY (id_tipo_sangre) REFERENCES tipos_sangre(id_tipo_sangre)
+);
+
+## Back
+```
+cd back-dotnet
+dotnet restore
+dotnet run
+```
+## Front
+```
+cd front-node
+npm install
+npm start
+```
+link de ingreso: `http://localhost:3001/estudiantes`
